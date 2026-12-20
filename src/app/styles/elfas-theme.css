@@ -1,0 +1,48 @@
+/*
+ * Nicole Elfas design tokens. Same file in Lab, Trainer and future apps:
+ * edit it in one place and copy it to the others.
+ * Palette from the brand book: pine #153A37, emerald #168572, lime #84CC16,
+ * pale lime #D9F99D, cream #F6F7F2.
+ */
+:root,
+:host {
+    --background: #f6f7f2;
+    --foreground: #183936;
+    --card: #ffffff;
+    --card-foreground: #183936;
+    --primary: #153a37;
+    --primary-foreground: #ffffff;
+    --secondary: #e6ede7;
+    --secondary-foreground: #183936;
+    --muted: #eef2ee;
+    --muted-foreground: #526b68;
+    --accent: #84cc16;
+    --accent-soft: #d9f99d;
+    --accent-foreground: #1a2e05;
+    --emerald: #168572;
+    --destructive: #c2410c;
+    --border: #dde4de;
+    --input: #d3ded5;
+    --ring: #259482;
+    --radius: 0.75rem;
+
+    /* knowledge states: learning, passive, known */
+    --learning: #e3f1e8;
+    --learning-border: #a2cdb0;
+    --learning-foreground: #14532d;
+    --learning-strong: #69af90;
+    --passive: #fff1cc;
+    --passive-border: #e3bf69;
+    --passive-foreground: #713f12;
+    --passive-strong: #dda745;
+    --known: #e2e9f8;
+    --known-border: #a5b8df;
+    --known-foreground: #1e3a8a;
+    --known-strong: #537dbf;
+    --error-strong: #d98177;
+
+    --font-sans:
+        'Inter', 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+    --shadow-card: 0 1px 2px rgb(21 58 55 / 6%);
+}
