@@ -24,3 +24,16 @@ Node 24: `npm ci`, `npm run check`, `npm test`, `npm run build`. Dev: `npm run d
 API — `/studio/*` в Platform (пакет `packages/elfas/studio`), описание в README Platform.
 
 На экране «Нужен вход» есть «Войти через Google» (когда вход настроен на Platform).
+
+## Публикация PWA в deploy/build
+
+В чистой рабочей копии main с Node 24 и правом записи в origin выполните
+
+```sh
+npm ci
+npm run deploy
+```
+
+Скрипт собирает текущие файлы через Vite, проверяет манифесты и отправляет содержимое dist в отдельную ветку без переключения рабочей копии и без force push. В сообщении коммита записан исходный HEAD. Ветка создаётся при первой публикации. Для другой цели задайте DEPLOY_BRANCH (только deploy/*) и при необходимости DEPLOY_REPO_URL (SSH, HTTPS или абсолютный путь).
+
+На сервере из корня Platform выполните `bash deploy-hook.sh deploy/build studio`. Для автоматического вызова VMS задайте в окружении процесса AUTO_DEPLOY_WEBHOOK=true, DEPLOY_WEBHOOK_URL (HTTPS) и DEPLOY_WEBHOOK_SECRET. Вебхук получает POST с JSON `{"branch":"deploy/build"}` и авторизацией Bearer. На стороне VMS задайте приложение studio вторым аргументом хука. При ошибке вебхука сборка уже находится в Git. Секреты не добавляйте в репозиторий или переменные VITE_*.
