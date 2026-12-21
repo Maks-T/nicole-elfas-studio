@@ -22,3 +22,5 @@ Studio открыт администраторам и пользователям
 Node 24: `npm ci`, `npm run check`, `npm test`, `npm run build`. Dev: `npm run dev`, Vite проксирует `/studio` и `/lab` на Platform `localhost:8080`. Установка сборки: `python scripts/install_pwa.py studio /path/to/nicole-elfas-studio/dist` в каталоге Platform. В Docker Platform сборку делает сервис `studio-build` (каталог рядом: `../nicole-elfas-studio`, переопределяется `ELFAS_STUDIO_DIR`).
 
 API — `/studio/*` в Platform (пакет `packages/elfas/studio`), описание в README Platform.
+
+На экране «Нужен вход» есть «Войти через Google» (когда вход настроен на Platform).

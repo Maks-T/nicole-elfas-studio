@@ -7,7 +7,7 @@ import { EditorPage } from '@/pages/editor'
 import { LessonsPage } from '@/pages/lessons'
 import { ApiError, setCsrf } from '@/shared/api'
 import { messageOf } from '@/shared/lib'
-import { TooltipProvider } from '@/shared/ui'
+import { GoogleButton, TooltipProvider } from '@/shared/ui'
 
 const lessonFromUrl = () => new URLSearchParams(location.search).get('lesson')
 
@@ -15,14 +15,22 @@ export function App() {
     const [state, setState] = useState<StudioState | null>(null)
     const [error, setError] = useState<{ status: number; message: string } | null>(null)
     const [lesson, setLesson] = useState<string | null>(lessonFromUrl)
+    const [google, setGoogle] = useState(false)
     useEffect(() => {
         studio.state().then(
             (s) => {
                 setCsrf(s.csrf)
                 setState(s)
             },
-            (e) =>
-                setError({ status: e instanceof ApiError ? e.status : 0, message: messageOf(e) }),
+            (e) => {
+                setError({ status: e instanceof ApiError ? e.status : 0, message: messageOf(e) })
+                fetch('/lab/state', { credentials: 'same-origin' })
+                    .then((r) => r.json())
+                    .then((s: { providers?: { google?: boolean } }) =>
+                        setGoogle(!!s.providers?.google),
+                    )
+                    .catch(() => {})
+            },
         )
         const pop = () => setLesson(lessonFromUrl())
         window.addEventListener('popstate', pop)
@@ -96,12 +104,15 @@ export function App() {
                                     : error.message}
                             </p>
                             {error.status === 401 && (
-                                <a
-                                    className="font-semibold text-emerald underline"
-                                    href="/apps/lab/"
-                                >
-                                    Открыть Lab
-                                </a>
+                                <div className="grid max-w-xs gap-2">
+                                    {google && <GoogleButton />}
+                                    <a
+                                        className="font-semibold text-emerald underline"
+                                        href="/apps/lab/"
+                                    >
+                                        Войти по почте в Lab
+                                    </a>
+                                </div>
                             )}
                         </div>
                     ) : !state ? (
