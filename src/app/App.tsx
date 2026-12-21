@@ -7,7 +7,7 @@ import { EditorPage } from '@/pages/editor'
 import { LessonsPage } from '@/pages/lessons'
 import { ApiError, setCsrf } from '@/shared/api'
 import { messageOf } from '@/shared/lib'
-import { GoogleButton, TooltipProvider } from '@/shared/ui'
+import { GoogleButton, Toaster, TooltipProvider } from '@/shared/ui'
 
 const lessonFromUrl = () => new URLSearchParams(location.search).get('lesson')
 
@@ -42,6 +42,7 @@ export function App() {
     }
     return (
         <TooltipProvider>
+            <Toaster />
             <div className="flex h-dvh flex-col">
                 <header className="flex h-12 shrink-0 items-center gap-3 bg-primary px-4 text-primary-foreground">
                     <button

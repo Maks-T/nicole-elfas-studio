@@ -6,6 +6,7 @@ import type { LessonSummary } from '@/entities/lesson'
 import { messageOf } from '@/shared/lib'
 import {
     Button,
+    confirmToast,
     Dialog,
     Input,
     Label,
@@ -15,6 +16,7 @@ import {
     TabsList,
     TabsTrigger,
     Textarea,
+    toast,
 } from '@/shared/ui'
 
 import { extractJson, lessonPrompt, MAX_SOURCE } from '../model/prompt'
@@ -42,8 +44,11 @@ export function CreateLessonDialog({
         setError('')
         try {
             onCreated(await action())
+            toast.success('Черновик урока создан')
         } catch (e) {
-            setError(messageOf(e))
+            const text = messageOf(e)
+            setError(text)
+            toast.error(text)
         } finally {
             setBusy(false)
         }
@@ -149,31 +154,34 @@ export function CreateLessonDialog({
                         <Button
                             id="createAi"
                             disabled={busy || !aiConnected || text.trim().length < 40}
-                            onClick={() =>
-                                void run(async () => {
+                            onClick={() => {
+                                void (async () => {
                                     if (
-                                        !confirm(
+                                        !(await confirmToast(
                                             'Отправить текст вашему ИИ-провайдеру? Запрос может быть платным.',
-                                        )
+                                            { confirmLabel: 'Отправить' },
+                                        ))
                                     )
-                                        throw Error('Отменено')
-                                    const r = await studio.generate(
-                                        lessonPrompt(
-                                            text,
+                                        return
+                                    await run(async () => {
+                                        const r = await studio.generate(
+                                            lessonPrompt(
+                                                text,
+                                                lang,
+                                                level,
+                                                counts.words,
+                                                counts.phrases,
+                                            ),
+                                        )
+                                        return studio.create({
+                                            json: extractJson(r.content),
+                                            title,
                                             lang,
                                             level,
-                                            counts.words,
-                                            counts.phrases,
-                                        ),
-                                    )
-                                    return studio.create({
-                                        json: extractJson(r.content),
-                                        title,
-                                        lang,
-                                        level,
+                                        })
                                     })
-                                })
-                            }
+                                })()
+                            }}
                         >
                             <Sparkles /> {busy ? 'Готовим черновик…' : 'Подготовить черновик'}
                         </Button>

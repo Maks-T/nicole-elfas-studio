@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { studio } from '@/entities/lesson'
 import type { LessonDraft, Version } from '@/entities/lesson'
 import { dateTime, messageOf } from '@/shared/lib'
-import { Badge, Button } from '@/shared/ui'
+import { Badge, Button, confirmToast, toast } from '@/shared/ui'
 
 /** Published snapshots. Restoring copies a version into the draft; learners see it after publishing. */
 export function VersionsPanel({
@@ -60,12 +60,22 @@ export function VersionsPanel({
                                     variant="ghost"
                                     size="sm"
                                     onClick={async () => {
-                                        if (!confirm(`Заменить черновик версией v${v.number}?`))
+                                        if (
+                                            !(await confirmToast(
+                                                `Заменить черновик версией v${v.number}?`,
+                                                { confirmLabel: 'Заменить' },
+                                            ))
+                                        )
                                             return
                                         try {
                                             onRestored(await studio.restore(lessonId, v.number))
+                                            toast.success(
+                                                `Версия v${v.number} восстановлена в черновике`,
+                                            )
                                         } catch (e) {
-                                            setError(messageOf(e))
+                                            const text = messageOf(e)
+                                            setError(text)
+                                            toast.error(text)
                                         }
                                     }}
                                 >

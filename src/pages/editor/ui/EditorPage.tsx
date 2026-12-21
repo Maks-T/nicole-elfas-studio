@@ -38,6 +38,7 @@ import { download, messageOf, uid } from '@/shared/lib'
 import {
     Badge,
     Button,
+    confirmToast,
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
@@ -51,6 +52,7 @@ import {
     TabsList,
     TabsTrigger,
     Textarea,
+    toast,
 } from '@/shared/ui'
 import { ItemTable } from '@/widgets/item-table'
 import { QuestionEditor } from '@/widgets/question-editor'
@@ -192,8 +194,11 @@ export function EditorPage({ id, onBack }: { id: string; onBack: () => void }) {
             setSummary(await studio.publish(id))
             setVersionsTick((n) => n + 1)
             setError('')
+            toast.success('Урок опубликован')
         } catch (e) {
-            setError(messageOf(e))
+            const text = messageOf(e)
+            setError(text)
+            toast.error(text)
         } finally {
             setPublishing(false)
         }
@@ -287,15 +292,19 @@ export function EditorPage({ id, onBack }: { id: string; onBack: () => void }) {
                                 <DropdownMenuItem
                                     onSelect={async () => {
                                         if (
-                                            !confirm(
+                                            !(await confirmToast(
                                                 'Снять урок с публикации? Ученики перестанут его видеть.',
-                                            )
+                                                { confirmLabel: 'Снять' },
+                                            ))
                                         )
                                             return
                                         try {
                                             setSummary(await studio.unpublish(id))
+                                            toast.success('Урок снят с публикации')
                                         } catch (e) {
-                                            setError(messageOf(e))
+                                            const text = messageOf(e)
+                                            setError(text)
+                                            toast.error(text)
                                         }
                                     }}
                                 >
@@ -307,16 +316,20 @@ export function EditorPage({ id, onBack }: { id: string; onBack: () => void }) {
                                 className="text-destructive"
                                 onSelect={async () => {
                                     if (
-                                        !confirm(
+                                        !(await confirmToast(
                                             'Удалить урок вместе с версиями? Прогресс учеников останется, но урок исчезнет из Trainer.',
-                                        )
+                                            { confirmLabel: 'Удалить' },
+                                        ))
                                     )
                                         return
                                     try {
                                         await studio.remove(id)
+                                        toast.success('Урок удалён')
                                         onBack()
                                     } catch (e) {
-                                        setError(messageOf(e))
+                                        const text = messageOf(e)
+                                        setError(text)
+                                        toast.error(text)
                                     }
                                 }}
                             >
