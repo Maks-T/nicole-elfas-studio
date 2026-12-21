@@ -1,6 +1,7 @@
 {
   "name": "nicole-elfas-studio",
   "private": true,
+  "packageManager": "pnpm@10.30.3",
   "version": "0.1.0",
   "type": "module",
   "scripts": {
@@ -13,7 +14,7 @@
     "lint:fsd": "steiger src",
     "format": "prettier --write src vite.config.ts public/sw.js",
     "format:check": "prettier --check src vite.config.ts public/sw.js",
-    "check": "npm run typecheck && npm run lint && npm run lint:fsd && npm run format:check"
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run lint:fsd && pnpm run format:check"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

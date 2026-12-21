@@ -1,5 +1,7 @@
 # Nicole Elfas Studio
 
+Для сборки PWA используйте Node.js 24 и `corepack enable pnpm`. Версия pnpm 10.30.3 закреплена в package.json. Существующие сценарии npm сохранены. При изменении зависимостей синхронизируйте оба lock-файла и проверяйте установку с `--frozen-lockfile`.
+
 Редактор уроков каталога для Trainer. React 19 / TypeScript / Vite PWA (FSD), компоненты в стиле shadcn/ui (Radix + Tailwind 4), иконки lucide, общие токены `src/app/styles/elfas-theme.css` (тот же файл в Lab и Trainer). Сборка устанавливается в `/apps/studio/` Nicole Elfas Platform, аккаунт общий с Lab.
 
 ## Доступ
@@ -19,7 +21,7 @@ Studio открыт администраторам и пользователям
 
 ## Разработка
 
-Node 24: `npm ci`, `npm run check`, `npm test`, `npm run build`. Dev: `npm run dev`, Vite проксирует `/studio` и `/lab` на Platform `localhost:8080`. Установка сборки: `python scripts/install_pwa.py studio /path/to/nicole-elfas-studio/dist` в каталоге Platform. В Docker Platform сборку делает сервис `studio-build` (каталог рядом: `../nicole-elfas-studio`, переопределяется `ELFAS_STUDIO_DIR`).
+Node 24: `pnpm install --frozen-lockfile`, `pnpm run check`, `pnpm test`, `pnpm run build`. Dev: `pnpm run dev`, Vite проксирует `/studio` и `/lab` на Platform `localhost:8080`. Установка сборки: `python scripts/install_pwa.py studio /path/to/nicole-elfas-studio/dist` в каталоге Platform. В Docker Platform сборку делает сервис `studio-build` (каталог рядом: `../nicole-elfas-studio`, переопределяется `ELFAS_STUDIO_DIR`).
 
 API — `/studio/*` в Platform (пакет `packages/elfas/studio`), описание в README Platform.
 
@@ -30,8 +32,8 @@ API — `/studio/*` в Platform (пакет `packages/elfas/studio`), описа
 В чистой рабочей копии main с Node 24 и правом записи в origin выполните
 
 ```sh
-npm ci
-npm run deploy
+pnpm install --frozen-lockfile
+pnpm run deploy
 ```
 
 Скрипт собирает текущие файлы через Vite, проверяет манифесты и отправляет содержимое dist в отдельную ветку без переключения рабочей копии и без force push. В сообщении коммита записан исходный HEAD. Ветка создаётся при первой публикации. Для другой цели задайте DEPLOY_BRANCH (только deploy/*) и при необходимости DEPLOY_REPO_URL (SSH, HTTPS или абсолютный путь).

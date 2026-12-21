@@ -21,7 +21,7 @@ if (notify && (!env.DEPLOY_WEBHOOK_SECRET || new URL(env.DEPLOY_WEBHOOK_URL).pro
     throw Error('Configure HTTPS webhook URL and secret before deploying')
 
 const dist = resolve(root, 'dist')
-execFileSync(process.execPath, [env.npm_execpath, 'run', 'build', '--', '--emptyOutDir'], {
+execFileSync(process.execPath, [env.npm_execpath, 'run', 'build'], {
     cwd: root, stdio: 'inherit',
 })
 const widget = read(join(dist, 'widget.json'))
