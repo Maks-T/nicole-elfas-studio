@@ -76,6 +76,7 @@ export function LessonsPage({
                 >
                     <option value="">Любой статус</option>
                     <option>Черновик</option>
+                    <option>Предложен</option>
                     <option>Опубликован</option>
                     <option>Есть изменения</option>
                 </NativeSelect>

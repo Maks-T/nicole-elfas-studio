@@ -26,6 +26,8 @@ export type LessonSummary = {
     published: boolean
     published_number: number
     published_at: string | null
+    /** Offered by a learner of Lab, nobody has checked it yet. */
+    offered?: boolean
     unpublished_changes: boolean
     item_count: number
     question_count: number
@@ -35,12 +37,14 @@ export type LessonSummary = {
 export type LessonDraft = LessonSummary & { body: Body; draft_version: string }
 export type Meta = { title: string; description: string; lang: string; level: string }
 
-export function status(l: Pick<LessonSummary, 'published' | 'unpublished_changes'>) {
-    return !l.published
-        ? { label: 'Черновик', tone: 'outline' as const }
-        : l.unpublished_changes
-          ? { label: 'Есть изменения', tone: 'passive' as const }
-          : { label: 'Опубликован', tone: 'learning' as const }
+export function status(l: Pick<LessonSummary, 'published' | 'unpublished_changes' | 'offered'>) {
+    return l.offered
+        ? { label: 'Предложен', tone: 'passive' as const }
+        : !l.published
+          ? { label: 'Черновик', tone: 'outline' as const }
+          : l.unpublished_changes
+            ? { label: 'Есть изменения', tone: 'passive' as const }
+            : { label: 'Опубликован', tone: 'learning' as const }
 }
 
 export type Issue = {

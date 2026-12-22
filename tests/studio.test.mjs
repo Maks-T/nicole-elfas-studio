@@ -33,6 +33,7 @@ test('route preview explains skipped steps', () => {
     assert.match(steps.video.reason, /YouTube/)
     assert.deepEqual(bodyStats(body), { words: 1, phrases: 1, questions: 0, cues: 0 })
     assert.equal(status({ published: true, unpublished_changes: true }).label, 'Есть изменения')
+    assert.equal(status({ published: false, unpublished_changes: false, offered: true }).label, 'Предложен')
 })
 
 test('AI answer is cut out of fences and the prompt treats text as data', () => {
