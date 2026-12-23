@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "slug": "studio",
+  "mount": "/apps/studio/",
+  "entry": "index.html",
+  "api": "elfas-platform-v1"
+}
