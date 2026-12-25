@@ -10,7 +10,7 @@ export const LANGS: Record<string, string> = {
     es: 'Испанский',
     it: 'Итальянский',
 }
-export const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']
+export const LEVELS = ['a0', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2']
 
 /** Rows carry a local id for React; `key` is assigned by the server and links learner attempts. */
 export type EditItem = Item & { _id: string }
